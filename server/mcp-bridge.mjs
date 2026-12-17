@@ -1,101 +1,47 @@
 import http from 'node:http';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+
+/**
+ * Prototype Reference Status Server (Non-Production)
+ *
+ * Security & Credibility Note:
+ * This prototype intentionally does NOT accept, store, or proxy raw OAuth bearer
+ * tokens from an unauthenticated browser client, nor does it connect to private
+ * Swiggy production APIs. Any live integration requires a proper server-side
+ * OAuth 2.1 authorization flow and authenticated backend session management.
+ */
 
 const PORT = Number(process.env.PORT || 8787);
-const ENDPOINTS = {
-  food: 'https://mcp.swiggy.com/food',
-  dineout: 'https://mcp.swiggy.com/dineout',
-};
 
-async function callSwiggyMcp(serverKey, toolName, args, bearerToken) {
-  const url = ENDPOINTS[serverKey];
-  if (!url) throw new Error(`Unknown server: ${serverKey}`);
-
-  const transport = new StreamableHTTPClientTransport(new URL(url), {
-    requestInit: {
-      headers: {
-        Authorization: `Bearer ${bearerToken}`,
-      },
-    },
-  });
-
-  const client = new Client({
-    name: 'swiggy-sidequest-prototype',
-    version: '1.0.0',
-  });
-
-  await client.connect(transport);
-  try {
-    const result = await client.callTool({
-      name: toolName,
-      arguments: args || {},
-    });
-    return result;
-  } finally {
-    await client.close();
-  }
-}
-
-const server = http.createServer(async (req, res) => {
+const server = http.createServer((req, res) => {
   res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204);
-    res.end();
-    return;
-  }
 
   if (req.url === '/api/mcp/status' && req.method === 'GET') {
     res.writeHead(200);
     res.end(
       JSON.stringify({
         ok: true,
-        bridge: 'Swiggy SideQuest MCP Bridge',
-        endpoints: ENDPOINTS,
-        hasEnvToken: Boolean(process.env.SWIGGY_MCP_TOKEN),
+        mode: 'simulated-prototype',
+        liveIntegrationEnabled: false,
+        message:
+          'Swiggy SideQuest runs on local illustrative prototype data. Live Swiggy API calls are disabled without a proper server-side OAuth implementation.',
       }),
     );
     return;
   }
 
-  if (req.url === '/api/mcp/call' && req.method === 'POST') {
-    let body = '';
-    req.on('data', (chunk) => {
-      body += chunk;
-    });
-    req.on('end', async () => {
-      try {
-        const { server: serverKey, tool, arguments: toolArgs, token } = JSON.parse(body || '{}');
-        const bearer = token || process.env.SWIGGY_MCP_TOKEN;
-        if (!bearer) {
-          res.writeHead(401);
-          res.end(
-            JSON.stringify({
-              ok: false,
-              error: 'Missing Swiggy MCP OAuth Bearer token. Use Demo Mode or pass a valid token.',
-            }),
-          );
-          return;
-        }
-        const data = await callSwiggyMcp(serverKey, tool, toolArgs, bearer);
-        res.writeHead(200);
-        res.end(JSON.stringify({ ok: true, data }));
-      } catch (err) {
-        res.writeHead(502);
-        res.end(JSON.stringify({ ok: false, error: err?.message || 'MCP call failed' }));
-      }
-    });
-    return;
-  }
-
-  res.writeHead(404);
-  res.end(JSON.stringify({ ok: false, error: 'Not found' }));
+  res.writeHead(501);
+  res.end(
+    JSON.stringify({
+      ok: false,
+      mode: 'simulated-prototype',
+      error:
+        'Live upstream API forwarding is disabled in this competition prototype.',
+    }),
+  );
 });
 
-server.listen(PORT, () => {
-  console.log(`[Swiggy SideQuest MCP Bridge] listening on http://localhost:${PORT}`);
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(
+    `[Swiggy SideQuest Prototype Status Stub] listening on http://127.0.0.1:${PORT} (simulated mode)`,
+  );
 });

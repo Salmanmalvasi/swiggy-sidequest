@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "test": "esbuild tests/sidequest.test.ts --bundle --platform=node --format=esm --outfile=/Volumes/SalluSSD/f4t/.cache/sidequest.test.mjs && node --test /Volumes/SalluSSD/f4t/.cache/sidequest.test.mjs",
     "mcp-bridge": "node server/mcp-bridge.mjs"
   },
   "dependencies": {
