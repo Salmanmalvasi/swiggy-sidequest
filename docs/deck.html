@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swiggy SideQuest — Food for Thought 2.0 (5-Slide Pitch Deck)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --swiggy: #fc8019;
+        --swiggy-dark: #d96200;
+        --swiggy-soft: #fff5ec;
+        --dineout: #6c3bf5;
+        --dineout-soft: #f3efff;
+        --ink: #16161a;
+        --muted: #5a5a66;
+        --line: #e6e4df;
+        --bg: #f6f5f2;
+        --green: #0f8a5f;
+        --green-soft: #eaf8f2;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #1c1d22;
+        color: var(--ink);
+        padding: 28px 16px 60px;
+      }
+
+      .toolbar {
+        max-width: 1200px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff;
+        font-size: 13px;
+      }
+
+      .toolbar button {
+        background: var(--swiggy);
+        color: #fff;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .slide {
+        width: 1200px;
+        height: 675px;
+        margin: 0 auto 28px;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        page-break-after: always;
+      }
+
+      .slide-header {
+        padding: 26px 44px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--swiggy-dark);
+      }
+
+      .pill {
+        background: var(--swiggy-soft);
+        color: var(--swiggy-dark);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .slide-body {
+        flex: 1;
+        padding: 24px 44px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      h1 {
+        font-size: 31px;
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+
+      .lead {
+        font-size: 14.5px;
+        color: var(--muted);
+        line-height: 1.45;
+        max-width: 980px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+      }
+
+      .grid-2-eq {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+
+      .card-white {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+
+      .stat-num {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--swiggy);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+
+      .stat-sub {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .callout {
+        background: #16161a;
+        color: #fff;
+        border-radius: 14px;
+        padding: 16px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .callout strong {
+        color: var(--swiggy);
+      }
+
+      .tier-card {
+        border-radius: 14px;
+        padding: 16px 18px;
+        border: 1.5px solid var(--line);
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .tier-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .t-comfort {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .t-adjacent {
+        background: var(--swiggy-soft);
+        color: var(--swiggy-dark);
+      }
+      .t-wildcard {
+        background: var(--dineout-soft);
+        color: var(--dineout);
+      }
+
+      .price-big {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .price-sub {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      th {
+        text-align: left;
+        padding: 9px 10px;
+        background: var(--bg);
+        color: var(--muted);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid var(--line);
+      }
+
+      td {
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        line-height: 1.35;
+      }
+
+      .slide-footer {
+        padding: 10px 44px 14px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        background: #faf9f7;
+      }
+
+      .flow-step {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+
+      .flow-num {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--swiggy-dark);
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      @media print {
+        @page {
+          size: 1200px 675px;
+          margin: 0;
+        }
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .slide {
+          margin: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span><strong>Swiggy SideQuest</strong> · Food for Thought 2.0 (5-Slide Business Case)</span>
+      <button onclick="window.print()">Export 5-Slide PDF (Cmd+P)</button>
+    </div>
+
+    <!-- ==================== SLIDE 1: CAMPUS INSIGHT ==================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">Slide 01 / 05 · Campus Insight</span>
+        <span class="pill">Swiggy Food for Thought 2.0</span>
+      </div>
+      <div class="slide-body">
+        <div>
+          <h1>Students aren’t bored of food. They suffer from “Discovery Regret.”</h1>
+          <p class="lead">
+            College students want variety, but on a fixed ₹200–₹250/meal budget, trying an unfamiliar restaurant on Swiggy feels like a <strong>double gamble</strong>: risking bad taste <em>and</em> getting burned by surprise checkout fees.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat-num">58%</div>
+            <div class="stat-label">Struggle with Meal Indecision</div>
+            <div class="stat-sub">
+              Swiggy’s own Eatlists study (2024) + academic research (Sathish et al. 2026) confirm choice overload pushes Gen Z back to the same 3–4 safe outlets.
+            </div>
+          </div>
+          <div class="card">
+            <div class="stat-num">+32–40%</div>
+            <div class="stat-label">Checkout Fee Shock &amp; Abandonment</div>
+            <div class="stat-sub">
+              Packaging (₹25–₹40) + ₹15 platform fee + GST + delivery turn an ₹800 group cart into ₹1,040 at checkout—driving cart abandonment (Goel et al. 2024).
+            </div>
+          </div>
+          <div class="card">
+            <div class="stat-num">1 Cart</div>
+            <div class="stat-label">Single-Cart Lock &amp; Siloed Dineout</div>
+            <div class="stat-sub">
+              Comparing two restaurants triggers a destructive “Clear Cart?” modal—and students never see when Swiggy Dineout (20% Student Rewards off) beats delivery fees.
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div style="font-size: 13.5px; line-height: 1.45;">
+            <strong>Campus Primary Research (n = [XX] students):</strong> [XX%] default to the same 3–4 outlets · [XX%] abandoned a cart in the last 30 days due to checkout fees · [XX%] would step out to Dineout if shown an all-in ₹/person comparison.
+          </div>
+          <span class="pill" style="background: rgba(252,128,25,0.2); color: #ffb377; white-space: nowrap;">
+            Plug Q2 / Q4 / Q6 Data
+          </span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Swiggy SideQuest · Campus Insight</span>
+        <span>Sources: Swiggy Eatlists Release (2024), Goel et al. (JFBR 2024), Sathish et al. (2026), Campus Survey</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: PROPOSED SOLUTION ==================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">Slide 02 / 05 · Proposed Solution</span>
+        <span class="pill">Swiggy SideQuest</span>
+      </div>
+      <div class="slide-body">
+        <div>
+          <h1>Swiggy SideQuest: Budget-Locked Food Discovery, Priced All-In.</h1>
+          <p class="lead">
+            Enter your <strong>group size + exact all-in budget</strong> → get strictly <strong>3 final-price-guaranteed Meal Plans</strong> across Delivery, Shared Combos, and Swiggy Dineout—and learn from whether you actually enjoyed the gamble.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="tier-card">
+            <div>
+              <span class="tier-tag t-comfort">1. Comfort Zone</span>
+              <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">Your Proven Favorite</h3>
+              <p style="font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+                Rebuilds your regular spot into the smartest combo/cart configuration with coupons &amp; Student Rewards auto-applied.
+              </p>
+            </div>
+            <div style="margin-top: 12px; font-size: 11.5px; font-weight: 700; color: var(--ink);">
+              Zero risk · Eliminates overpaying on solo items
+            </div>
+          </div>
+
+          <div class="tier-card" style="border-color: #ffd3ad;">
+            <div>
+              <span class="tier-tag t-adjacent">2. Adjacent Discovery</span>
+              <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">Close Taste Cousin</h3>
+              <p style="font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+                A high-rated local gem you’ve <em>never</em> ordered from, mapped via cuisine-adjacency (e.g., Hyderabadi Biryani → Donne Biryani) with opt-in <strong>First-Timer Combos</strong>.
+              </p>
+            </div>
+            <div style="margin-top: 12px; font-size: 11.5px; font-weight: 700; color: var(--swiggy-dark);">
+              Bounded risk · Organic growth for long-tail partners
+            </div>
+          </div>
+
+          <div class="tier-card" style="border-color: #d6c7ff;">
+            <div>
+              <span class="tier-tag t-wildcard">3. Wildcard Quest</span>
+              <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">New Cuisine or Dineout</h3>
+              <p style="font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+                Quality-gated (≥4.2★, high repeat rate). Automatically surfaces nearby <strong>Swiggy Dineout</strong> when stepping out with 20% Student Rewards off beats delivery fees.
+              </p>
+            </div>
+            <div style="margin-top: 12px; font-size: 11.5px; font-weight: 700; color: var(--dineout);">
+              Bridges Delivery ↔ Dineout in 1 tap
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-eq">
+          <div class="card" style="padding: 13px 18px;">
+            <strong style="font-size: 12.5px; color: var(--swiggy-dark);">Why Not Swiggy Explore or Price Scrapers (Toastr)?</strong>
+            <p style="font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4;">
+              Explore lacks all-in budget math &amp; Dineout bridging. We <strong>never</strong> shame restaurant offline markups—we compare <em>formats inside Swiggy</em> (Solo vs. Combo vs. Dineout).
+            </p>
+          </div>
+          <div class="card" style="padding: 13px 18px; background: var(--dineout-soft); border-color: #d6c7ff;">
+            <strong style="font-size: 12.5px; color: var(--dineout);">Structural Moat vs. Zomato</strong>
+            <p style="font-size: 11.5px; color: #3b2678; margin-top: 4px; line-height: 1.4;">
+              Zomato split going-out into a separate <strong>District</strong> app. Swiggy holds Food Delivery + Dineout + Group Ordering + Student Rewards in <strong>one unified app</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Swiggy SideQuest · Proposed Solution</span>
+        <span>Combines Novelty Discovery + All-In Value + Dineout Cross-Sell</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: USER JOURNEY & PROTOTYPE ==================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">Slide 03 / 05 · User Journey &amp; Experience</span>
+        <span class="pill">Live Swiggy MCP Webapp Prototype</span>
+      </div>
+      <div class="slide-body">
+        <div>
+          <h1>Scenario: 4 Hostel Friends, ₹1,000 Total (₹250/person) · Friday 8:30 PM</h1>
+          <p class="lead">
+            2 Veg, 2 Non-Veg · Open to Dineout within 2 km · 5-second input → 3 ready-to-act plans → 1-tap Checkout or Table Booking.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-white">
+            <span class="tier-tag t-comfort">Comfort · Delivery</span>
+            <div style="font-weight: 800; font-size: 15px;">Behrouz Royal Biryani</div>
+            <div style="font-size: 11.5px; color: var(--muted); margin: 4px 0 10px;">
+              2 Veg + 2 Chicken Mini Biryani Combos + Shared Starter
+            </div>
+            <div class="price-big">₹982 <span style="font-size: 13px; font-weight: 700; color: var(--muted);">(₹246/head)</span></div>
+            <div class="price-sub" style="margin-top: 4px;">✓ Saves ₹140 vs. solo items · ₹150 coupon applied</div>
+          </div>
+
+          <div class="card-white" style="border-color: var(--swiggy);">
+            <span class="tier-tag t-adjacent">Adjacent · New Local Gem</span>
+            <div style="font-weight: 800; font-size: 15px;">Namma Donne House ★ 4.5</div>
+            <div style="font-size: 11.5px; color: var(--muted); margin: 4px 0 10px;">
+              4 Donne Biryani &amp; Kebab <strong>First-Timer Combos</strong> (2V/2NV)
+            </div>
+            <div class="price-big">₹948 <span style="font-size: 13px; font-weight: 700; color: var(--muted);">(₹237/head)</span></div>
+            <div class="price-sub" style="margin-top: 4px;">✓ 68% repeat rate · Zero surprise fees</div>
+          </div>
+
+          <div class="card-white" style="border-color: var(--dineout); background: #fcfaff;">
+            <span class="tier-tag t-wildcard">Wildcard · Swiggy Dineout (1.1 km)</span>
+            <div style="font-weight: 800; font-size: 15px;">Seoul Street Café ★ 4.5</div>
+            <div style="font-size: 11.5px; color: var(--muted); margin: 4px 0 10px;">
+              4 Korean Ramen/Rice Bowls + 2 Shared Sides (20% Student Off)
+            </div>
+            <div class="price-big">~₹944 <span style="font-size: 13px; font-weight: 700; color: var(--muted);">(₹236/head)</span></div>
+            <div class="price-sub" style="margin-top: 4px; color: var(--dineout);">✓ Saves ₹115 delivery/packaging · 1-tap Table Book</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="grid-template-columns: repeat(4, 1fr); gap: 12px;">
+          <div class="flow-step">
+            <div class="flow-num">Step 1 · 5-Sec Brief</div>
+            <div style="font-size: 11.5px; color: var(--ink);">Set group size, ₹ all-in cap, diet &amp; Dineout toggle.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 2 · Swiggy MCP</div>
+            <div style="font-size: 11.5px; color: var(--ink);">Calls <code>get_food_orders</code>, <code>fetch_food_coupons</code> &amp; <code>search_restaurants_dineout</code>.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 3 · 1-Tap Action</div>
+            <div style="font-size: 11.5px; color: var(--ink);">Load Group Cart or call <code>book_table</code>—no cart-clear popup.</div>
+          </div>
+          <div class="flow-step" style="background: var(--green-soft); border-color: #b7ebd6;">
+            <div class="flow-num" style="color: var(--green);">Step 4 · Next-Day Loop</div>
+            <div style="font-size: 11.5px; color: var(--ink);">2-tap “Worth ₹236/head?” check-in adapts Novelty Dial live.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Swiggy SideQuest · User Journey &amp; Prototype</span>
+        <span>Working React + TypeScript Webapp built on Swiggy Food &amp; Dineout MCP</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: BUSINESS IMPACT & RISKS ==================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">Slide 04 / 05 · Business Impact &amp; Risk Guardrails</span>
+        <span class="pill">Commercial Viability for Swiggy</span>
+      </div>
+      <div class="slide-body">
+        <div>
+          <h1>Drives Incremental GOV, Dineout Cross-Sell &amp; Long-Tail Partner Growth.</h1>
+          <p class="lead">
+            Designed to protect AOV and partner margins—never a race-to-the-bottom discount tab.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="card">
+              <div style="font-size: 12px; font-weight: 800; color: var(--swiggy-dark); margin-bottom: 4px;">1. LOWER CHECKOUT ABANDONMENT</div>
+              <p style="font-size: 12px; color: var(--ink); line-height: 1.4;">
+                Upfront all-in pricing removes checkout fee shock, converting indecisive browsers into paid orders faster.
+              </p>
+            </div>
+            <div class="card">
+              <div style="font-size: 12px; font-weight: 800; color: var(--swiggy-dark); margin-bottom: 4px;">2. PROTECTED AOV &amp; NET GOV</div>
+              <p style="font-size: 12px; color: var(--ink); line-height: 1.4;">
+                Optimizes for <strong>85–100% budget utilization</strong> (complete ₹950 combos, not ₹600 race-to-cheapest carts).
+              </p>
+            </div>
+            <div class="card">
+              <div style="font-size: 12px; font-weight: 800; color: var(--dineout); margin-bottom: 4px;">3. DINEOUT CROSS-SELL FLYWHEEL</div>
+              <p style="font-size: 12px; color: var(--ink); line-height: 1.4;">
+                Captures fee-averse 3+ student groups into Dineout (Out-of-Home GOV +50.6% YoY in FY26) before they leave the app.
+              </p>
+            </div>
+            <div class="card">
+              <div style="font-size: 12px; font-weight: 800; color: var(--green); margin-bottom: 4px;">4. LONG-TAIL SUPPLY MONETIZATION</div>
+              <p style="font-size: 12px; color: var(--ink); line-height: 1.4;">
+                Opt-in <strong>First-Timer Combos</strong> give 4.3★+ local restaurants lower-CAC customer acquisition than CPC ads.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-white" style="padding: 14px 16px;">
+            <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px;">
+              Honest Risks &amp; Built-In Guardrails
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 34%;">Risk</th>
+                  <th>Practical Mitigation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>AOV Cannibalization</strong></td>
+                  <td>Rank for 85–100% budget fit; ship only if <strong>Net Combined GOV/user lifts ≥3%</strong> in RCT.</td>
+                </tr>
+                <tr>
+                  <td><strong>Partner Backlash</strong></td>
+                  <td>Zero offline-markup shaming; 100% opt-in First-Timer Combos restricted to new buyers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Wildcard Disappointment</strong></td>
+                  <td>Strict ≥4.2★ + Swiggy Seal + repeat-rate Quality Floor; adaptive novelty dial.</td>
+                </tr>
+                <tr>
+                  <td><strong>Delivery → Dineout Margin</strong></td>
+                  <td>Surface Dineout mainly for 3+ groups or when delivery fees &gt;20% of budget (high-abandonment sessions).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Swiggy SideQuest · Business Impact</span>
+        <span>Swiggy FY26 Annual Report: Out-of-Home GOV +50.6% YoY · Group Ordering +841% YoY (2025)</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: EXECUTION PLAN & VALIDATION ==================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="eyebrow">Slide 05 / 05 · Execution Plan &amp; Incrementality Test</span>
+        <span class="pill">Feasible · Measurable · Scalable</span>
+      </div>
+      <div class="slide-body">
+        <div>
+          <h1>Lightweight Hybrid Stack → 6-Week Campus RCT → National Rollout.</h1>
+          <p class="lead">
+            No bloated “black-box AI”: deterministic all-in pricing + cuisine-adjacency graph + live Swiggy MCP / internal APIs.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="flow-num">Phase 1 · Weeks 1–4 (MVP)</div>
+            <div style="font-size: 14px; font-weight: 800; margin-bottom: 6px;">Shadow Pricing + MCP Pilot</div>
+            <p style="font-size: 12px; color: var(--muted); line-height: 1.45;">
+              Launch as a pill inside Swiggy Home &amp; Group Ordering for verified <strong>Student Rewards</strong> users across 2 student hubs (Pune &amp; Bengaluru). Use lightweight shadow-cart pricing + cuisine graph.
+            </p>
+          </div>
+          <div class="card" style="border-color: var(--swiggy); background: var(--swiggy-soft);">
+            <div class="flow-num">Phase 2 · Weeks 5–10 (6-Week RCT)</div>
+            <div style="font-size: 14px; font-weight: 800; margin-bottom: 6px;">Proving True Incrementality</div>
+            <p style="font-size: 12px; color: var(--ink); line-height: 1.45;">
+              50/50 user-level RCT (stratified by order frequency). Ship only if <strong>Net Combined GOV/user (Delivery + Dineout) ≥ +3% (p &lt; 0.05)</strong> &amp; Successful Discovery Rate beats Swiggy Explore by ≥ +10 pp.
+            </p>
+          </div>
+          <div class="card">
+            <div class="flow-num">Phase 3 · Month 4+ (Scale)</div>
+            <div style="font-size: 14px; font-weight: 800; margin-bottom: 6px;">3,500+ Campuses → All Users</div>
+            <p style="font-size: 12px; color: var(--muted); line-height: 1.45;">
+              Roll out across all 3L+ Student Rewards users, onboard opt-in First-Timer Combos for long-tail partners, and graduate to contextual bandits for all urban Swiggy users.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-white" style="padding: 14px 18px;">
+          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px;">
+            North Star &amp; Guardrail KPIs
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; font-size: 12px;">
+            <div>
+              <strong style="color: var(--swiggy-dark);">Successful Discovery Rate</strong>
+              <div style="color: var(--muted); font-size: 11px; margin-top: 2px;">% Adjacent/Wildcard orders rated “Worth it” OR reordered in 30d</div>
+            </div>
+            <div>
+              <strong style="color: var(--ink);">Net Combined GOV / User</strong>
+              <div style="color: var(--muted); font-size: 11px; margin-top: 2px;">Total Delivery + Dineout spend vs. holdout (proves no cannibalization)</div>
+            </div>
+            <div>
+              <strong style="color: var(--dineout);">Dineout Cross-Sell Rate</strong>
+              <div style="color: var(--muted); font-size: 11px; margin-top: 2px;">% delivery-first students completing a Dineout booking in 30d</div>
+            </div>
+            <div>
+              <strong style="color: var(--green);">Price Accuracy &amp; Quality</strong>
+              <div style="color: var(--muted); font-size: 11px; margin-top: 2px;">All-in quote within ±₹15 · Refund rate ≤ platform baseline</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Swiggy SideQuest · Execution Plan</span>
+        <span>Thank You · Ready for Live Prototype Walkthrough</span>
+      </div>
+    </section>
+  </body>
+</html>
